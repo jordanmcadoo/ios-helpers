@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    background: #0d0d0d;
+    color: #f0f0f0;
+    padding: 28px 20px 40px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+    background: linear-gradient(135deg, #f472b6, #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 11px;
+    color: #555;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Flow diagram at the top */
+  .flow-section {
+    max-width: 1060px;
+    margin: 0 auto 20px;
+    background: #1a1a1a;
+    border-radius: 14px;
+    padding: 20px 24px;
+    border: 1px solid #242424;
+  }
+  .flow-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .flow-node {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .flow-node-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .flow-node-sub {
+    font-size: 10px;
+    color: #666;
+  }
+  .flow-arrow {
+    font-size: 18px;
+    color: #444;
+    padding: 0 8px;
+  }
+  .fn-state { border-color: #a78bfa; }
+  .fn-state .flow-node-title { color: #a78bfa; }
+  .fn-binding { border-color: #4fc3f7; }
+  .fn-binding .flow-node-title { color: #4fc3f7; }
+  .fn-obs { border-color: #34d399; }
+  .fn-obs .flow-node-title { color: #34d399; }
+  .fn-env { border-color: #fb923c; }
+  .fn-env .flow-node-title { color: #fb923c; }
+
+  /* Cards grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #1a1a1a;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid #242424;
+  }
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #242424;
+  }
+  .card-icon {
+    font-size: 22px;
+    line-height: 1;
+    margin-top: 1px;
+  }
+  .card-header-text {}
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .card-desc {
+    font-size: 10.5px;
+    color: #666;
+    line-height: 1.4;
+  }
+  .item { margin-bottom: 10px; }
+  .item:last-child { margin-bottom: 0; }
+  .item-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #888;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .code {
+    font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+    font-size: 10.5px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #c0c0c0;
+    line-height: 1.6;
+    white-space: pre;
+  }
+  .kw { color: #c084fc; }
+  .str { color: #86efac; }
+  .prop { color: #fbbf24; }
+  .type { color: #67e8f9; }
+  .attr { color: #f472b6; }
+  .comment { color: #444; }
+  .num { color: #fb923c; }
+
+  .t-state .card-title { color: #a78bfa; }
+  .t-binding .card-title { color: #4fc3f7; }
+  .t-stateobj .card-title { color: #34d399; }
+  .t-envobj .card-title { color: #fb923c; }
+  .t-env .card-title { color: #facc15; }
+  .t-obs .card-title { color: #f87171; }
+
+  .wide { grid-column: span 2; }
+  .full { grid-column: span 3; }
+
+  .rule-box {
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 10px;
+  }
+  .rule-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #555;
+    margin-bottom: 4px;
+  }
+  .rule-text {
+    font-size: 11px;
+    color: #888;
+    line-height: 1.5;
+  }
+  .rule-text strong { color: #bbb; }
+
+  /* When to use comparison table */
+  .table-card {
+    background: #1a1a1a;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid #242424;
+    grid-column: span 3;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+  th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #555;
+    padding: 0 8px 8px;
+    border-bottom: 1px solid #242424;
+  }
+  td {
+    padding: 8px;
+    font-size: 11.5px;
+    border-bottom: 1px solid #1e1e1e;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  .wrapper-name {
+    font-family: 'SF Mono', monospace;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .chip {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .chip-local { background: #2a1f4a; color: #a78bfa; }
+  .chip-parent { background: #1a3a4a; color: #4fc3f7; }
+  .chip-shared { background: #1a3a2a; color: #34d399; }
+  .chip-env { background: #3a2a1a; color: #fb923c; }
+</style>
+</head>
+<body>
+
+<h1>SwiftUI State & Data Flow</h1>
+<p class="subtitle">@State · @Binding · @StateObject · @ObservedObject · @EnvironmentObject · @Environment · @Observable</p>
+
+<!-- CONCEPTUAL FLOW -->
+<div class="flow-section">
+  <div class="flow-title">Data ownership flow</div>
+  <div class="flow-row">
+    <div class="flow-node fn-state">
+      <div class="flow-node-title">@State</div>
+      <div class="flow-node-sub">owns the value</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node fn-binding">
+      <div class="flow-node-title">@Binding</div>
+      <div class="flow-node-sub">two-way ref to parent</div>
+    </div>
+    <div class="flow-arrow" style="margin: 0 20px; color: #333">|</div>
+    <div class="flow-node fn-obs">
+      <div class="flow-node-title">@StateObject</div>
+      <div class="flow-node-sub">owns ObservableObject</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node fn-obs" style="border-color: #2dd4bf">
+      <div class="flow-node-title" style="color: #2dd4bf">@ObservedObject</div>
+      <div class="flow-node-sub">ref, no ownership</div>
+    </div>
+    <div class="flow-arrow" style="margin: 0 20px; color: #333">|</div>
+    <div class="flow-node fn-env">
+      <div class="flow-node-title">@EnvironmentObject</div>
+      <div class="flow-node-sub">implicit injection (alt delivery)</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- @State -->
+  <div class="card t-state">
+    <div class="card-header">
+      <div class="card-icon">🔵</div>
+      <div class="card-header-text">
+        <div class="card-title">@State</div>
+        <div class="card-desc">Local, private value owned by this view. SwiftUI re-renders the body when it changes.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-name">Declaration</div>
+      <div class="code"><span class="attr">@State</span> <span class="kw">private var</span> count = <span class="num">0</span>
+<span class="attr">@State</span> <span class="kw">private var</span> isPresented = <span class="kw">false</span>
+<span class="attr">@State</span> <span class="kw">private var</span> name: <span class="type">String</span> = <span class="str">""</span></div>
+    </div>
+    <div class="item">
+      <div class="item-name">Usage</div>
+      <div class="code"><span class="type">Button</span>(<span class="str">"Tap"</span>) { count += <span class="num">1</span> }
+<span class="type">Text</span>(<span class="str">"Count: \(count)"</span>)
+<span class="type">Toggle</span>(<span class="str">"Show"</span>, isOn: $isPresented)</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-label">Rule</div>
+      <div class="rule-text">Always <strong>private</strong>. Pre-iOS 17: value types only (Int, Bool, String, structs). <strong>iOS 17+</strong>: can also own <strong>@Observable</strong> class instances (replaces @StateObject).</div>
+    </div>
+  </div>
+
+  <!-- @Binding -->
+  <div class="card t-binding">
+    <div class="card-header">
+      <div class="card-icon">🔗</div>
+      <div class="card-header-text">
+        <div class="card-title">@Binding</div>
+        <div class="card-desc">A two-way reference to state owned by a parent. Child reads and writes, parent owns.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-name">Child view</div>
+      <div class="code"><span class="kw">struct</span> <span class="type">ToggleRow</span>: <span class="type">View</span> {
+  <span class="attr">@Binding</span> <span class="kw">var</span> isOn: <span class="type">Bool</span>
+
+  <span class="kw">var</span> body: <span class="kw">some</span> <span class="type">View</span> {
+    <span class="type">Toggle</span>(<span class="str">"Enable"</span>, isOn: $isOn)
+  }
+}</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Parent passes it</div>
+      <div class="code"><span class="attr">@State</span> <span class="kw">private var</span> enabled = <span class="kw">false</span>
+<span class="type">ToggleRow</span>(isOn: $enabled) <span class="comment">// $ = Binding</span></div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-label">Rule</div>
+      <div class="rule-text">Does not own the data — just a read/write reference. Changes flow <strong>both ways</strong>. Pass <strong>$variable</strong> from parent.</div>
+    </div>
+  </div>
+
+  <!-- @StateObject -->
+  <div class="card t-stateobj">
+    <div class="card-header">
+      <div class="card-icon">🟢</div>
+      <div class="card-header-text">
+        <div class="card-title">@StateObject</div>
+        <div class="card-desc">Creates and owns an ObservableObject. Survives view re-renders. Use when this view is the source of truth.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-name">The model</div>
+      <div class="code"><span class="kw">class</span> <span class="type">CartViewModel</span>: <span class="type">ObservableObject</span> {
+  <span class="attr">@Published</span> <span class="kw">var</span> items: [<span class="type">Item</span>] = []
+  <span class="attr">@Published</span> <span class="kw">var</span> isLoading = <span class="kw">false</span>
+}</div>
+    </div>
+    <div class="item">
+      <div class="item-name">View owns it</div>
+      <div class="code"><span class="kw">struct</span> <span class="type">CartView</span>: <span class="type">View</span> {
+  <span class="attr">@StateObject</span> <span class="kw">private var</span> vm = <span class="type">CartViewModel</span>()
+
+  <span class="kw">var</span> body: <span class="kw">some</span> <span class="type">View</span> {
+    <span class="type">List</span>(vm.items) { <span class="type">RowView</span>($0) }
+  }
+}</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-label">Rule</div>
+      <div class="rule-text">Use when <strong>this view creates the object</strong>. Object lives as long as the view does.</div>
+    </div>
+  </div>
+
+  <!-- @ObservedObject -->
+  <div class="card t-obs">
+    <div class="card-header">
+      <div class="card-icon">👀</div>
+      <div class="card-header-text">
+        <div class="card-title">@ObservedObject</div>
+        <div class="card-desc">Observes an ObservableObject passed in from outside. Does NOT own it — parent does.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-name">Receives the object</div>
+      <div class="code"><span class="kw">struct</span> <span class="type">CartItemRow</span>: <span class="type">View</span> {
+  <span class="attr">@ObservedObject</span> <span class="kw">var</span> vm: <span class="type">CartViewModel</span>
+
+  <span class="kw">var</span> body: <span class="kw">some</span> <span class="type">View</span> {
+    <span class="type">Text</span>(<span class="str">"\(vm.items.count) items"</span>)
+  }
+}</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Parent passes it</div>
+      <div class="code"><span class="type">CartItemRow</span>(vm: vm) <span class="comment">// explicit injection</span></div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-label">Rule</div>
+      <div class="rule-text">Object is <strong>owned elsewhere</strong>. If the parent creates a <strong>new instance each render</strong> (e.g., <code style="font-size:10px; color:#bbb">ChildView(vm: ViewModel())</code>), the object resets — that's why @StateObject exists.</div>
+    </div>
+  </div>
+
+  <!-- @EnvironmentObject -->
+  <div class="card t-envobj">
+    <div class="card-header">
+      <div class="card-icon">🌍</div>
+      <div class="card-header-text">
+        <div class="card-title">@EnvironmentObject</div>
+        <div class="card-desc">Injects an ObservableObject anywhere in the view tree — no prop drilling needed.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-name">Inject at root</div>
+      <div class="code"><span class="comment">// In App or parent:</span>
+<span class="type">ContentView</span>()
+  .<span class="prop">environmentObject</span>(<span class="type">AuthManager</span>())
+  .<span class="prop">environmentObject</span>(<span class="type">UserSettings</span>())</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Consume anywhere</div>
+      <div class="code"><span class="kw">struct</span> <span class="type">ProfileView</span>: <span class="type">View</span> {
+  <span class="attr">@EnvironmentObject</span> <span class="kw">var</span> auth: <span class="type">AuthManager</span>
+
+  <span class="kw">var</span> body: <span class="kw">some</span> <span class="type">View</span> {
+    <span class="type">Text</span>(auth.currentUser.name)
+  }
+}</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-label">Rule</div>
+      <div class="rule-text">Will <strong>crash at runtime</strong> if the object hasn't been injected. Great for app-wide state (auth, theme, cart).</div>
+    </div>
+  </div>
+
+  <!-- @Environment -->
+  <div class="card t-env">
+    <div class="card-header">
+      <div class="card-icon">⚙️</div>
+      <div class="card-header-text">
+        <div class="card-title">@Environment</div>
+        <div class="card-desc">Reads system values and callable actions from the SwiftUI environment.</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="item-name">System values</div>
+      <div class="code"><span class="attr">@Environment</span>(\.colorScheme) <span class="kw">var</span> scheme
+<span class="attr">@Environment</span>(\.locale) <span class="kw">var</span> locale
+<span class="attr">@Environment</span>(\.dismiss) <span class="kw">var</span> dismiss
+<span class="attr">@Environment</span>(\.openURL) <span class="kw">var</span> openURL</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Usage</div>
+      <div class="code"><span class="type">Button</span>(<span class="str">"Close"</span>) { dismiss() }
+
+<span class="type">Text</span>(<span class="str">"Theme"</span>)
+  .<span class="prop">foregroundStyle</span>(
+    scheme == .dark ? .white : .black
+  )</div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-label">Rule</div>
+      <div class="rule-text">For <strong>system-provided</strong> values. Use <strong>.environment(\.key, value)</strong> to override for a subtree.</div>
+    </div>
+  </div>
+
+  <!-- @Observable (iOS 17+) -->
+  <div class="card full" style="border-color: #1e3a5f;">
+    <div class="card-header">
+      <div class="card-icon">✨</div>
+      <div class="card-header-text">
+        <div class="card-title" style="color:#38bdf8;">@Observable <span style="font-size:10px; font-weight:400; color:#555;">(iOS 17+ — Observation framework)</span></div>
+        <div class="card-desc">Macro that replaces ObservableObject + @Published. Enables fine-grained tracking — SwiftUI only re-renders views that read changed properties. Use @State to own, pass directly to children.</div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;">
+      <div class="item">
+        <div class="item-name">The model (new way)</div>
+        <div class="code"><span class="attr">@Observable</span>
+<span class="kw">class</span> <span class="type">CartViewModel</span> {
+  <span class="kw">var</span> items: [<span class="type">Item</span>] = []
+  <span class="kw">var</span> isLoading = <span class="kw">false</span>
+}</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Owner view</div>
+        <div class="code"><span class="kw">struct</span> <span class="type">CartView</span>: <span class="type">View</span> {
+  <span class="attr">@State</span> <span class="kw">private var</span> vm = <span class="type">CartViewModel</span>()
+
+  <span class="kw">var</span> body: <span class="kw">some</span> <span class="type">View</span> {
+    <span class="type">CartItemRow</span>(vm: vm)
+  }
+}</div>
+      </div>
+      <div class="item">
+        <div class="item-name">Child view (no wrapper needed)</div>
+        <div class="code"><span class="kw">struct</span> <span class="type">CartItemRow</span>: <span class="type">View</span> {
+  <span class="kw">var</span> vm: <span class="type">CartViewModel</span>
+
+  <span class="kw">var</span> body: <span class="kw">some</span> <span class="type">View</span> {
+    <span class="type">Text</span>(<span class="str">"\(vm.items.count) items"</span>)
+  }
+}</div>
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="rule-label">Migration cheat sheet</div>
+      <div class="rule-text">
+        <strong>ObservableObject</strong> → <strong>@Observable</strong> macro on class &nbsp;·&nbsp;
+        <strong>@Published</strong> → just use <strong>var</strong> &nbsp;·&nbsp;
+        <strong>@StateObject</strong> → <strong>@State</strong> &nbsp;·&nbsp;
+        <strong>@ObservedObject</strong> → plain <strong>var</strong> (or <strong>let</strong>) &nbsp;·&nbsp;
+        <strong>@EnvironmentObject</strong> → <strong>@Environment(ModelType.self)</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHEN TO USE TABLE -->
+  <div class="table-card">
+    <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#666;">
+      At a glance — which wrapper to use?
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Wrapper</th>
+          <th>Type</th>
+          <th>Owns it?</th>
+          <th>Scope</th>
+          <th>When to use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="wrapper-name" style="color:#a78bfa">@State</span></td>
+          <td>Value type; or @Observable class (iOS 17+)</td>
+          <td>✅ Yes</td>
+          <td><span class="chip chip-local">Local</span></td>
+          <td>Simple local UI state — toggle, counter, text input</td>
+        </tr>
+        <tr>
+          <td><span class="wrapper-name" style="color:#4fc3f7">@Binding</span></td>
+          <td>Value (passed from @State)</td>
+          <td>❌ No</td>
+          <td><span class="chip chip-parent">Parent → Child</span></td>
+          <td>Child needs to read/write parent's @State value</td>
+        </tr>
+        <tr>
+          <td><span class="wrapper-name" style="color:#34d399">@StateObject</span></td>
+          <td>ObservableObject (class)</td>
+          <td>✅ Yes</td>
+          <td><span class="chip chip-local">Local</span></td>
+          <td>This view creates + owns a reference-type model</td>
+        </tr>
+        <tr>
+          <td><span class="wrapper-name" style="color:#f87171">@ObservedObject</span></td>
+          <td>ObservableObject (class)</td>
+          <td>❌ No</td>
+          <td><span class="chip chip-parent">Passed in</span></td>
+          <td>Model is created elsewhere, passed explicitly as a parameter</td>
+        </tr>
+        <tr>
+          <td><span class="wrapper-name" style="color:#fb923c">@EnvironmentObject</span></td>
+          <td>ObservableObject (class)</td>
+          <td>❌ No</td>
+          <td><span class="chip chip-env">App-wide</span></td>
+          <td>Shared app state (auth, theme, cart) — skip the prop drilling</td>
+        </tr>
+        <tr>
+          <td><span class="wrapper-name" style="color:#facc15">@Environment</span></td>
+          <td>Environment key/value</td>
+          <td>❌ No</td>
+          <td><span class="chip chip-env">System/Subtree</span></td>
+          <td>Read system values (colorScheme, dismiss, locale) or custom env values</td>
+        </tr>
+        <tr style="border-top: 2px solid #333;">
+          <td colspan="5" style="padding: 12px 8px 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #555;">iOS 17+ Observation Framework</td>
+        </tr>
+        <tr>
+          <td><span class="wrapper-name" style="color:#38bdf8">@Observable</span></td>
+          <td>Macro on class (replaces ObservableObject)</td>
+          <td>—</td>
+          <td><span class="chip" style="background:#1a2a3a; color:#38bdf8">Any</span></td>
+          <td>Modern replacement: use @State to own, pass directly to children (no @StateObject/@ObservedObject needed)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
