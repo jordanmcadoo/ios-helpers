@@ -105,6 +105,7 @@
   .cat-present  .card-title { color: #facc15; }
   .cat-progress .card-title { color: #818cf8; }
   .cat-mods     .card-title { color: #f87171; }
+  .cat-dates    .card-title { color: #2dd4bf; }
   .wide { grid-column: span 2; }
   .full { grid-column: span 3; }
   .tag { display: inline-block; font-size: 8px; padding: 1px 5px; border-radius: 4px; font-weight: 700; margin-left: 5px; vertical-align: middle; text-transform: uppercase; }
@@ -466,6 +467,222 @@
 .<span class="mod">animation</span>(.spring, value: flag)</div>
         </div>
       </div>
+    </div>
+  </div>
+
+
+  <!-- DATE FORMATTING -->
+  <div class="card cat-dates full">
+    <div class="card-header">
+      <span style="font-size:15px">📅</span>
+      <span class="card-title">Date Formatting</span>
+      <span style="font-size:9px; color:#444; margin-left:auto; font-family:'SF Mono','Fira Code',monospace; letter-spacing:0.3px">Reference date: Tuesday, January 16, 2024 · 3:04:05 PM PST</span>
+    </div>
+
+    <!-- Output preview -->
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid #242424">
+
+      <div>
+        <div class="sub-label">FormatStyle — date</div>
+        <div style="background:#111; border:1px solid #1e1e1e; border-radius:8px; padding:8px 10px; font-size:10px; line-height:1.0">
+          <table style="width:100%; border-collapse:collapse">
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.date(.numeric), .time(.omitted)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">1/16/2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.date(.abbreviated), .time(.omitted)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">Jan 16, 2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.date(.long), .time(.omitted)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">January 16, 2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.date(.complete), .time(.omitted)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">Tuesday, January 16, 2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.date(.long), .time(.shortened)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">January 16, 2024 at 3:04 PM</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.date(.long), .time(.standard)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">January 16, 2024 at 3:04:05 PM</td></tr>
+            <tr><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.date(.complete), .time(.complete)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">Tuesday, January 16, 2024 at 3:04:05 PM PST</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="sub-label">FormatStyle — .dateTime chained</div>
+        <div style="background:#111; border:1px solid #1e1e1e; border-radius:8px; padding:8px 10px; font-size:10px; line-height:1.0">
+          <table style="width:100%; border-collapse:collapse">
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.dateTime</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">1/16/2024, 3:04 PM</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.dateTime.month().day().year()</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">1/16/2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.dateTime.month(.abbreviated).day().year()</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">Jan 16, 2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.dateTime.month(.wide).day().year()</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">January 16, 2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.dateTime.weekday(.wide).month(.wide).day()</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">Tuesday, January 16</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.dateTime.hour().minute()</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">3:04 PM</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.dateTime.hour().minute().second()</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">3:04:05 PM</td></tr>
+            <tr><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">.iso8601</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">2024-01-16T23:04:05Z</td></tr>
+          </table>
+        </div>
+        <div class="sub-label" style="margin-top:8px">Relative / SwiftUI Text styles</div>
+        <div style="background:#111; border:1px solid #1e1e1e; border-radius:8px; padding:8px 10px; font-size:10px; line-height:1.0">
+          <table style="width:100%; border-collapse:collapse">
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">Text(date, style: .date)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">January 16, 2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">Text(date, style: .time)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">3:04 PM</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">Text(date, style: .relative)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">2 hours ago <span style="color:#444">(live)</span></td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">Text(date, style: .offset)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">-2 hours <span style="color:#444">(live)</span></td></tr>
+            <tr><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#818cf8; padding-right:10px; white-space:nowrap">Text(date, style: .timer)</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">1:23:45 <span style="color:#444">(live)</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="sub-label">DateFormatter dateFormat strings</div>
+        <div style="background:#111; border:1px solid #1e1e1e; border-radius:8px; padding:8px 10px; font-size:10px; line-height:1.0">
+          <table style="width:100%; border-collapse:collapse">
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"yyyy-MM-dd"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">2024-01-16</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"MM/dd/yyyy"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">01/16/2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"M/d/yy"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">1/16/24</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"MMM d, yyyy"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">Jan 16, 2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"MMMM d, yyyy"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">January 16, 2024</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"EEEE, MMMM d"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">Tuesday, January 16</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"EEE, MMM d"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">Tue, Jan 16</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"h:mm a"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">3:04 PM</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"HH:mm:ss"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">15:04:05</td></tr>
+            <tr style="border-bottom:1px solid #1e1e1e"><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"MMM d, yyyy h:mm a"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">Jan 16, 2024 3:04 PM</td></tr>
+            <tr><td style="padding:4px 0; font-family:'SF Mono','Fira Code',monospace; color:#86efac; padding-right:10px; white-space:nowrap">"yyyy-MM-dd'T'HH:mm:ssZ"</td><td style="padding:4px 0; color:#f0f0f0; text-align:right; white-space:nowrap">2024-01-16T15:04:05-0800</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="four-col">
+
+      <div>
+        <div class="sub-label">FormatStyle (Swift 5.5+)</div>
+        <div class="code"><span class="cm">// Date + time</span>
+<span class="type">Text</span>(date, format: .dateTime)
+<span class="type">Text</span>(date, format: .dateTime
+  .<span class="mod">month</span>(.wide)
+  .<span class="mod">day</span>()
+  .<span class="mod">year</span>())
+
+<span class="cm">// Standalone string</span>
+date.<span class="mod">formatted</span>()
+date.<span class="mod">formatted</span>(.dateTime
+  .<span class="mod">weekday</span>(.wide)
+  .<span class="mod">month</span>(.abbreviated)
+  .<span class="mod">day</span>())
+date.<span class="mod">formatted</span>(<span class="mod">date</span>: .long,
+             <span class="mod">time</span>: .shortened)
+date.<span class="mod">formatted</span>(<span class="mod">date</span>: .omitted,
+             <span class="mod">time</span>: .complete)</div>
+
+        <div class="sub-label" style="margin-top:8px">Relative / Named Styles</div>
+        <div class="code"><span class="cm">// "2 hours ago", "tomorrow"</span>
+date.<span class="mod">formatted</span>(.relative(
+  presentation: .named))
+date.<span class="mod">formatted</span>(.relative(
+  presentation: .numeric,
+  unitsStyle: .wide))
+
+<span class="cm">// In SwiftUI (live updating)</span>
+<span class="type">Text</span>(date, style: .relative)
+<span class="type">Text</span>(date, style: .offset)
+<span class="type">Text</span>(date, style: .timer)</div>
+      </div>
+
+      <div>
+        <div class="sub-label">Date Field Options</div>
+        <div class="code"><span class="cm">// .month() values</span>
+.<span class="mod">month</span>()           <span class="cm">// "1"</span>
+.<span class="mod">month</span>(.defaultDigits) <span class="cm">// "1"</span>
+.<span class="mod">month</span>(.twoDigits)    <span class="cm">// "01"</span>
+.<span class="mod">month</span>(.abbreviated)  <span class="cm">// "Jan"</span>
+.<span class="mod">month</span>(.wide)         <span class="cm">// "January"</span>
+.<span class="mod">month</span>(.narrow)       <span class="cm">// "J"</span>
+
+<span class="cm">// .day() values</span>
+.<span class="mod">day</span>()           <span class="cm">// "5"</span>
+.<span class="mod">day</span>(.defaultDigits)
+.<span class="mod">day</span>(.twoDigits)  <span class="cm">// "05"</span>
+.<span class="mod">day</span>(.ordinalOfDayInMonth) <span class="cm">// "1st"</span>
+.<span class="mod">dayOfYear</span>()     <span class="cm">// "365"</span>
+
+<span class="cm">// .year() values</span>
+.<span class="mod">year</span>()           <span class="cm">// "2024"</span>
+.<span class="mod">year</span>(.twoDigits) <span class="cm">// "24"</span>
+
+<span class="cm">// .weekday() values</span>
+.<span class="mod">weekday</span>()           <span class="cm">// "Tue"</span>
+.<span class="mod">weekday</span>(.wide)      <span class="cm">// "Tuesday"</span>
+.<span class="mod">weekday</span>(.narrow)    <span class="cm">// "T"</span>
+.<span class="mod">weekday</span>(.short)     <span class="cm">// "Tu"</span></div>
+      </div>
+
+      <div>
+        <div class="sub-label">Time Field Options</div>
+        <div class="code"><span class="cm">// .hour() values</span>
+.<span class="mod">hour</span>()
+.<span class="mod">hour</span>(.defaultDigits(
+  amPM: .abbreviated)) <span class="cm">// "3 PM"</span>
+.<span class="mod">hour</span>(.twoDigits(
+  amPM: .omitted))     <span class="cm">// "15"</span>
+
+<span class="cm">// .minute() / .second()</span>
+.<span class="mod">minute</span>()
+.<span class="mod">minute</span>(.twoDigits)
+.<span class="mod">second</span>()
+.<span class="mod">second</span>(.twoDigits)
+.<span class="mod">secondFraction</span>(.milliseconds(<span class="num">3</span>))
+
+<span class="cm">// .timeZone()</span>
+.<span class="mod">timeZone</span>()
+.<span class="mod">timeZone</span>(.specificName(.short))
+.<span class="mod">timeZone</span>(.identifier(.long))</div>
+
+        <div class="sub-label" style="margin-top:8px">ISO 8601 &amp; Verbatim</div>
+        <div class="code"><span class="cm">// ISO 8601</span>
+date.<span class="mod">formatted</span>(.iso8601)
+date.<span class="mod">formatted</span>(.iso8601
+  .<span class="mod">year</span>().<span class="mod">month</span>().<span class="mod">day</span>()
+  .<span class="mod">dateSeparator</span>(.dash)
+  .<span class="mod">timeZone</span>(separator: .colon))
+
+<span class="cm">// Verbatim (fixed template)</span>
+date.<span class="mod">formatted</span>(
+  .<span class="mod">verbatim</span>(
+    <span class="str">"\(month: .twoDigits)/\(day: .twoDigits)/\(year: .twoDigits)"</span>,
+    locale: .current,
+    timeZone: .current,
+    calendar: .current))</div>
+      </div>
+
+      <div>
+        <div class="sub-label">DateFormatter (legacy)</div>
+        <div class="code"><span class="kw">let</span> fmt = <span class="type">DateFormatter</span>()
+fmt.dateStyle = .medium  <span class="cm">// "Jan 5, 2024"</span>
+fmt.timeStyle = .short   <span class="cm">// "3:04 PM"</span>
+fmt.string(from: date)
+
+<span class="cm">// Custom format string</span>
+fmt.dateFormat = <span class="str">"yyyy-MM-dd"</span>
+fmt.dateFormat = <span class="str">"MMM d, yyyy h:mm a"</span>
+fmt.dateFormat = <span class="str">"EEEE, MMMM d"</span>
+
+<span class="cm">// Locale-aware</span>
+fmt.locale = <span class="type">Locale</span>(identifier: <span class="str">"en_US_POSIX"</span>)
+fmt.timeZone = .gmt
+
+<span class="cm">// Parsing</span>
+fmt.date(from: <span class="str">"2024-01-05"</span>)</div>
+
+        <div class="sub-label" style="margin-top:8px">Calendar &amp; Components</div>
+        <div class="code"><span class="kw">let</span> cal = <span class="type">Calendar</span>.current
+cal.<span class="mod">component</span>(.year, from: date)
+cal.<span class="mod">component</span>(.month, from: date)
+cal.<span class="mod">component</span>(.weekday, from: date)
+
+<span class="kw">let</span> comps = cal.<span class="mod">dateComponents</span>(
+  [.year, .month, .day], from: date)
+comps.year  <span class="cm">// Int?</span>
+
+cal.<span class="mod">isDateInToday</span>(date)
+cal.<span class="mod">isDateInWeekend</span>(date)
+cal.<span class="mod">isDate</span>(a, inSameDayAs: b)
+cal.<span class="mod">date</span>(byAdding: .day, value: <span class="num">7</span>,
+     to: date)
+cal.<span class="mod">startOfDay</span>(for: date)</div>
+      </div>
+
     </div>
   </div>
 
